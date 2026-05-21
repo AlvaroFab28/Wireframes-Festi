@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FestiPro · Talento local para tu evento</title>
+  <meta name="description" content="Encuentra músicos, DJs y animadores para tu evento en Bolivia.">
+  <link rel="stylesheet" href="global/styles.css">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body class="page-wrapper" data-base="" data-active-page="">
+
+  <div id="header-placeholder"></div>
+
+  <main class="main-content page">
+
+    <!-- HERO -->
+    <section class="hero" id="hero-section" aria-label="Banner principal">
+      <div class="hero-bg">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-particles" aria-hidden="true"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-badge"><span>🎉</span> Más de 200 artistas en Sucre y alrededores</div>
+        <h1 class="hero-title">Encuentra la <span class="gradient-text">chispa</span><br>para tu evento</h1>
+        <p class="hero-subtitle">Conectamos talento local boliviano con organizadores de eventos.<br>Músicos, DJs, bandas y animadores a un clic de distancia.</p>
+        <div class="hero-cta-group">
+          <a href="pages/publico/catalogo/catalogo.html" class="btn btn-primary btn-xl" id="hero-cta-explore">🎵 Explorar Artistas</a>
+          <a href="pages/auth/login.html" class="btn btn-outline-white btn-xl" id="hero-cta-register">Soy Artista →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="hero-stat-num">240+</span><span class="hero-stat-label">Artistas registrados</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><span class="hero-stat-num">180+</span><span class="hero-stat-label">Eventos realizados</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><span class="hero-stat-num">4.9★</span><span class="hero-stat-label">Calificación promedio</span></div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true"><span>Desplaza para explorar</span><div class="scroll-arrow">↓</div></div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="section categories-section" id="categories-section" aria-labelledby="cats-title">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title" id="cats-title">Categorías Populares</h2><p class="section-subtitle">Elige el tipo de talento que necesitas</p></div>
+          <a href="pages/publico/catalogo/catalogo.html" class="section-link" id="cats-see-all">Ver todo →</a>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+          <a href="pages/publico/catalogo/catalogo.html?cat=folklore" class="category-card" id="cat-folklore"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#A29BFE,#6C5CE7)">🪘</div><span class="cat-name">Música Folklórica</span><span class="cat-count">48 artistas</span></a>
+          <a href="pages/publico/catalogo/catalogo.html?cat=dj" class="category-card" id="cat-dj"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#fd79a8,#e84393)">🎧</div><span class="cat-name">DJs</span><span class="cat-count">35 artistas</span></a>
+          <a href="pages/publico/catalogo/catalogo.html?cat=bronce" class="category-card" id="cat-bronce"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#FDCB6E,#e17055)">🎺</div><span class="cat-name">Bandas de Bronce</span><span class="cat-count">22 artistas</span></a>
+          <a href="pages/publico/catalogo/catalogo.html?cat=mariachi" class="category-card" id="cat-mariachi"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#55efc4,#00b894)">🎻</div><span class="cat-name">Mariachis</span><span class="cat-count">14 artistas</span></a>
+          <a href="pages/publico/catalogo/catalogo.html?cat=cumbia" class="category-card" id="cat-cumbia"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#74b9ff,#0984e3)">🎙️</div><span class="cat-name">Grupos de Cumbia</span><span class="cat-count">19 artistas</span></a>
+          <a href="pages/publico/catalogo/catalogo.html?cat=animador" class="category-card" id="cat-animador"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#FF7675,#d63031)">🎤</div><span class="cat-name">Animadores</span><span class="cat-count">31 artistas</span></a>
+          <a href="pages/publico/catalogo/catalogo.html?cat=tecno" class="category-card" id="cat-tecno"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#a29bfe,#e84393)">🎹</div><span class="cat-name">Tecno-cumbia</span><span class="cat-count">16 artistas</span></a>
+          <a href="pages/publico/catalogo/catalogo.html" class="category-card category-card--more" id="cat-more"><div class="cat-icon-wrap" style="background:linear-gradient(135deg,#dfe6e9,#b2bec3)">✨</div><span class="cat-name">Ver más</span><span class="cat-count">+60 categorías</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALENTOS DESTACADOS -->
+    <section class="section featured-section" id="featured-section" style="background:var(--white);" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title" id="featured-title">Talentos Destacados</h2><p class="section-subtitle">Los más solicitados esta semana</p></div>
+          <a href="pages/publico/catalogo/catalogo.html" class="section-link" id="featured-see-all">Ver catálogo →</a>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn carousel-btn-left" id="talent-prev" aria-label="Anterior">‹</button>
+          <div class="carousel-track-outer" id="talent-carousel-outer">
+            <div class="talent-cards-row" id="talent-carousel">
+              <article class="talent-card card" id="talent-card-1">
+                <div class="talent-card-img-wrap"><img src="https://picsum.photos/seed/charango/400/260" alt="Grupo Charango Mágico" class="talent-card-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="fav-1" onclick="toggleFavorite(this,'1')" aria-label="Favorito">🤍</button></div>
+                <div class="talent-card-body"><div class="talent-card-top"><h3 class="talent-name">Grupo Charango Mágico</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-text">4.9</span></div></div><p class="talent-category">🪘 Música Folklórica · Sucre</p><p class="talent-price">Desde <strong>500 Bs</strong></p><a href="pages/talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm talent-cta" id="talent-cta-1">Ver perfil</a></div>
+              </article>
+              <article class="talent-card card" id="talent-card-2">
+                <div class="talent-card-img-wrap"><img src="https://picsum.photos/seed/dj-kory/400/260" alt="DJ Kory" class="talent-card-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="fav-2" onclick="toggleFavorite(this,'2')" aria-label="Favorito">🤍</button></div>
+                <div class="talent-card-body"><div class="talent-card-top"><h3 class="talent-name">DJ Kory</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star half">★</span><span class="rating-text">4.7</span></div></div><p class="talent-category">🎧 DJ · Sucre Centro</p><p class="talent-price">Desde <strong>800 Bs</strong></p><a href="pages/talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm talent-cta" id="talent-cta-2">Ver perfil</a></div>
+              </article>
+              <article class="talent-card card" id="talent-card-3">
+                <div class="talent-card-img-wrap"><img src="https://picsum.photos/seed/mariachi-charcas/400/260" alt="Mariachi Los Charcas" class="talent-card-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="fav-3" onclick="toggleFavorite(this,'3')" aria-label="Favorito">🤍</button></div>
+                <div class="talent-card-body"><div class="talent-card-top"><h3 class="talent-name">Mariachi Los Charcas</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-text">5.0</span></div></div><p class="talent-category">🎻 Mariachi · Yotala</p><p class="talent-price">Desde <strong>1.200 Bs</strong></p><a href="pages/talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm talent-cta" id="talent-cta-3">Ver perfil</a></div>
+              </article>
+              <article class="talent-card card" id="talent-card-4">
+                <div class="talent-card-img-wrap"><img src="https://picsum.photos/seed/animadora-liz/400/260" alt="Animadora Liz" class="talent-card-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="fav-4" onclick="toggleFavorite(this,'4')" aria-label="Favorito">🤍</button></div>
+                <div class="talent-card-body"><div class="talent-card-top"><h3 class="talent-name">Animadora Liz</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-text">4.8</span></div></div><p class="talent-category">🎤 Animadora · Sucre Norte</p><p class="talent-price">Desde <strong>350 Bs</strong></p><a href="pages/talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm talent-cta" id="talent-cta-4">Ver perfil</a></div>
+              </article>
+            </div>
+          </div>
+          <button class="carousel-btn carousel-btn-right" id="talent-next" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header" style="justify-content:center;text-align:center;flex-direction:column;align-items:center;"><h2 class="section-title" id="how-title">¿Cómo funciona?</h2><p class="section-subtitle">Contratar talento nunca fue tan fácil</p></div>
+        <div class="how-steps">
+          <div class="how-step" id="how-step-1"><div class="how-step-num">1</div><div class="how-step-icon">🔍</div><h3>Explora</h3><p>Navega el catálogo, filtra por categoría, precio y ubicación.</p></div>
+          <div class="how-arrow" aria-hidden="true">→</div>
+          <div class="how-step" id="how-step-2"><div class="how-step-num">2</div><div class="how-step-icon">👀</div><h3>Revisa el perfil</h3><p>Mira fotos, videos, reseñas y el precio base del artista.</p></div>
+          <div class="how-arrow" aria-hidden="true">→</div>
+          <div class="how-step" id="how-step-3"><div class="how-step-num">3</div><div class="how-step-icon">💬</div><h3>Contacta</h3><p>Coordina los detalles directamente por WhatsApp.</p></div>
+          <div class="how-arrow" aria-hidden="true">→</div>
+          <div class="how-step" id="how-step-4"><div class="how-step-num">4</div><div class="how-step-icon">🎉</div><h3>¡Disfruta!</h3><p>Tu evento será un éxito con el mejor talento local.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTOS PRÓXIMOS -->
+    <section class="section events-section" id="upcoming-events" style="background:var(--white);" aria-labelledby="events-title">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title" id="events-title">Eventos Próximos</h2><p class="section-subtitle">Anfitriones buscando talento ahora mismo</p></div>
+          <a href="pages/publico/eventos/eventos.html" class="section-link" id="events-see-all">Ver tablón →</a>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn carousel-btn-left" id="events-prev" aria-label="Anterior">‹</button>
+          <div class="carousel-track-outer"><div class="events-cards-row" id="events-carousel">
+            <article class="event-card card" id="event-card-1"><div class="event-card-header"><span class="badge badge-open" style="font-size:.82rem;padding:5px 14px;">● ABIERTO</span><span class="event-date">23 Jun 2026</span></div><h3 class="event-title">Busco Banda de Bronce para Recepción Social</h3><p class="event-desc">Evento social en el Salón Imperial, zona central. 4 horas.</p><div class="event-footer"><span class="event-budget">💰 1.500 Bs</span><a href="pages/publico/eventos/eventos.html" class="btn btn-primary btn-sm" id="event-cta-1">Contactar Anfitrión</a></div></article>
+            <article class="event-card card" id="event-card-2"><div class="event-card-header"><span class="badge badge-open" style="font-size:.82rem;padding:5px 14px;">● ABIERTO</span><span class="event-date">2 Jul 2026</span></div><h3 class="event-title">DJ para Fiesta de Comadres — Boda Civil</h3><p class="event-desc">DJ con equipo completo para boda civil de 150 personas en Yotala.</p><div class="event-footer"><span class="event-budget">💰 900 Bs</span><a href="pages/publico/eventos/eventos.html" class="btn btn-primary btn-sm" id="event-cta-2">Contactar Anfitrión</a></div></article>
+            <article class="event-card card" id="event-card-3"><div class="event-card-header"><span class="badge badge-open" style="font-size:.82rem;padding:5px 14px;">● ABIERTO</span><span class="event-date">15 Ago 2026</span></div><h3 class="event-title">Entrada de la Virgen de Guadalupe — Grupo Folklórico</h3><p class="event-desc">Grupo folklórico completo para la entrada en Tarabuco.</p><div class="event-footer"><span class="event-budget">💰 2.200 Bs</span><a href="pages/publico/eventos/eventos.html" class="btn btn-primary btn-sm" id="event-cta-3">Contactar Anfitrión</a></div></article>
+          </div></div>
+          <button class="carousel-btn carousel-btn-right" id="events-next" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta-final-section" id="cta-final" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-final-card">
+          <div class="cta-final-blob"></div>
+          <div class="cta-final-content">
+            <h2 class="cta-final-title" id="cta-title">¿Eres artista? Únete gratis</h2>
+            <p class="cta-final-sub">Crea tu perfil, muestra tu talento y recibe consultas directo a tu WhatsApp.</p>
+            <div class="cta-final-btns">
+              <a href="pages/auth/login.html" class="btn btn-primary btn-lg" id="cta-final-artist">Crear mi perfil gratis</a>
+              <a href="pages/publico/catalogo/catalogo.html" class="btn btn-ghost btn-lg" id="cta-final-host" style="border-color:white;color:white;">Buscar artistas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="global/components.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

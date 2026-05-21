@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración · FestiPro</title>
+  <meta name="description" content="Panel interno de administración FestiPro.">
+  <link rel="stylesheet" href="../../global/styles.css">
+  <link rel="stylesheet" href="../../global/dashboard.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-wrapper" data-base="../../" data-active-page="">
+  <div id="header-placeholder"></div>
+  <main class="main-content page">
+    <div class="dashboard-layout">
+
+      <aside class="dash-sidebar" id="admin-sidebar">
+        <div class="dash-sidebar-inner">
+          <div class="dash-user-card">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--coral),#d63031);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.1rem;flex-shrink:0;">SA</div>
+            <div><h3 class="dash-user-name">Super Admin</h3><span class="badge" style="background:#FFF0F0;color:var(--coral);font-size:.75rem;">🔐 Administrador</span></div>
+          </div>
+          <nav class="dash-nav">
+            <a href="#" class="dash-nav-item active" id="anav-users"      onclick="switchAdminTab('users',this)"><span class="dash-nav-icon">👥</span> Usuarios</a>
+            <a href="#" class="dash-nav-item" id="anav-categories" onclick="switchAdminTab('categories',this)"><span class="dash-nav-icon">🏷️</span> Categorías</a>
+            <a href="#" class="dash-nav-item" id="anav-reports"    onclick="switchAdminTab('reports',this)"><span class="dash-nav-icon">📊</span> Reportes</a>
+          </nav>
+          <div class="dash-sidebar-footer"><div style="font-size:.78rem;color:var(--gray-500);text-align:center;">Panel Interno v1.0</div></div>
+        </div>
+      </aside>
+
+      <div class="dash-main">
+        <div class="dash-page-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><h1 class="dash-page-title">Panel de Administración</h1><p class="dash-page-sub">Moderación y gestión del sistema</p></div>
+          <div class="admin-system-badges"><span class="badge badge-available">● Sistema activo</span><span class="badge badge-purple">240 usuarios</span></div>
+        </div>
+
+        <!-- USERS TAB -->
+        <div class="dash-tab-panel" id="atab-users">
+          <div class="dash-card">
+            <div class="admin-table-header">
+              <h3 class="dash-card-title" style="margin-bottom:0;">👥 Moderación de Usuarios</h3>
+              <div class="admin-search-wrap"><span class="search-icon">🔍</span><input type="search" class="admin-search-input" id="admin-user-search" placeholder="Buscar por nombre, correo o rol..."></div>
+            </div>
+            <div class="admin-filter-row">
+              <button class="events-pill active" onclick="filterUsers('all',this)"       id="uf-all">Todos (240)</button>
+              <button class="events-pill" onclick="filterUsers('talent',this)"    id="uf-talent">Artistas (142)</button>
+              <button class="events-pill" onclick="filterUsers('host',this)"      id="uf-host">Anfitriones (98)</button>
+              <button class="events-pill" onclick="filterUsers('suspended',this)" id="uf-suspended">Suspendidos (3)</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="users-table">
+                <thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Registrado</th><th>Acción</th></tr></thead>
+                <tbody id="users-tbody">
+                  <tr data-role="talent" data-status="active" id="urow-1"><td><div class="user-cell"><img src="https://picsum.photos/seed/u1/36/36" alt="u1" class="table-avatar">Mariachi Los Charcas</div></td><td class="td-email">mariachi.charcas@email.com</td><td><span class="badge badge-purple">🎻 Artista</span></td><td><span class="badge badge-available">● Activo</span></td><td class="td-date">12 Ene 2026</td><td><button class="btn-suspend" id="btn-suspend-1" onclick="suspendUser(this,'urow-1')">🚫 Suspender</button></td></tr>
+                  <tr data-role="host"   data-status="active" id="urow-2"><td><div class="user-cell"><img src="https://picsum.photos/seed/u2/36/36" alt="u2" class="table-avatar">Juan Mamani</div></td><td class="td-email">juan.mamani@email.com</td><td><span class="badge badge-coral">🎪 Anfitrión</span></td><td><span class="badge badge-available">● Activo</span></td><td class="td-date">3 Feb 2026</td><td><button class="btn-suspend" id="btn-suspend-2" onclick="suspendUser(this,'urow-2')">🚫 Suspender</button></td></tr>
+                  <tr data-role="talent" data-status="active" id="urow-3"><td><div class="user-cell"><img src="https://picsum.photos/seed/u3/36/36" alt="u3" class="table-avatar">DJ Kory</div></td><td class="td-email">dj.kory@email.com</td><td><span class="badge badge-purple">🎧 Artista</span></td><td><span class="badge badge-available">● Activo</span></td><td class="td-date">20 Ene 2026</td><td><button class="btn-suspend" id="btn-suspend-3" onclick="suspendUser(this,'urow-3')">🚫 Suspender</button></td></tr>
+                  <tr data-role="talent" data-status="suspended" id="urow-4" style="opacity:.6;"><td><div class="user-cell"><img src="https://picsum.photos/seed/u4/36/36" alt="u4" class="table-avatar">Artista Anónimo</div></td><td class="td-email">anonimo@email.com</td><td><span class="badge badge-purple">🎤 Artista</span></td><td><span class="badge badge-closed">⛔ Suspendido</span></td><td class="td-date">15 Feb 2026</td><td><button class="btn-reactivate" id="btn-react-4" onclick="reactivateUser(this,'urow-4')">✅ Reactivar</button></td></tr>
+                  <tr data-role="host"   data-status="active" id="urow-5"><td><div class="user-cell"><img src="https://picsum.photos/seed/u5/36/36" alt="u5" class="table-avatar">Ana Rodríguez</div></td><td class="td-email">ana.rodriguez@email.com</td><td><span class="badge badge-coral">🎪 Anfitrión</span></td><td><span class="badge badge-available">● Activo</span></td><td class="td-date">8 Mar 2026</td><td><button class="btn-suspend" id="btn-suspend-5" onclick="suspendUser(this,'urow-5')">🚫 Suspender</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination" style="justify-content:flex-end;margin-top:16px;">
+              <button class="page-btn">‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORIES TAB -->
+        <div class="dash-tab-panel hidden" id="atab-categories">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+            <div class="dash-card">
+              <h3 class="dash-card-title">➕ Nueva Categoría</h3>
+              <form id="new-category-form" novalidate>
+                <div class="form-group"><label class="form-label" for="cat-name">Nombre</label><input type="text" class="form-control" id="cat-name" placeholder="Ej: Magos, Bartenders..."></div>
+                <div class="form-group"><label class="form-label" for="cat-icon">Ícono (emoji)</label><input type="text" class="form-control" id="cat-icon" placeholder="🪄" maxlength="4" style="font-size:1.5rem;text-align:center;"></div>
+                <div class="form-group"><label class="form-label" for="cat-desc">Descripción</label><input type="text" class="form-control" id="cat-desc" placeholder="Describe esta categoría..."></div>
+                <button type="submit" class="btn btn-primary" id="btn-create-cat" style="width:100%;">Crear Categoría</button>
+              </form>
+            </div>
+            <div class="dash-card">
+              <h3 class="dash-card-title">🏷️ Gestión de Categorías</h3>
+              <div class="cats-list" id="cats-list">
+                <div class="cat-row" id="catrow-1"><div class="cat-row-left"><span class="cat-row-icon">🪘</span><div><div class="cat-row-name">Música Folklórica</div><div class="cat-row-count">48 artistas</div></div></div><label class="toggle"><input type="checkbox" checked onchange="toggleCategory(this)"><span class="toggle-slider"></span></label></div>
+                <div class="cat-row" id="catrow-2"><div class="cat-row-left"><span class="cat-row-icon">🎧</span><div><div class="cat-row-name">DJs</div><div class="cat-row-count">35 artistas</div></div></div><label class="toggle"><input type="checkbox" checked onchange="toggleCategory(this)"><span class="toggle-slider"></span></label></div>
+                <div class="cat-row" id="catrow-3"><div class="cat-row-left"><span class="cat-row-icon">🎺</span><div><div class="cat-row-name">Bandas de Bronce</div><div class="cat-row-count">22 artistas</div></div></div><label class="toggle"><input type="checkbox" checked onchange="toggleCategory(this)"><span class="toggle-slider"></span></label></div>
+                <div class="cat-row" id="catrow-4"><div class="cat-row-left"><span class="cat-row-icon">🎻</span><div><div class="cat-row-name">Mariachis</div><div class="cat-row-count">14 artistas</div></div></div><label class="toggle"><input type="checkbox" checked onchange="toggleCategory(this)"><span class="toggle-slider"></span></label></div>
+                <div class="cat-row" id="catrow-5"><div class="cat-row-left"><span class="cat-row-icon">🪄</span><div><div class="cat-row-name">Magos</div><div class="cat-row-count">0 artistas</div></div></div><label class="toggle"><input type="checkbox" onchange="toggleCategory(this)"><span class="toggle-slider"></span></label></div>
+                <div class="cat-row" id="catrow-6"><div class="cat-row-left"><span class="cat-row-icon">🍹</span><div><div class="cat-row-name">Bartenders</div><div class="cat-row-count">2 artistas</div></div></div><label class="toggle"><input type="checkbox" checked onchange="toggleCategory(this)"><span class="toggle-slider"></span></label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS TAB -->
+        <div class="dash-tab-panel hidden" id="atab-reports">
+          <div class="dash-card">
+            <h3 class="dash-card-title">📊 Reportes del Sistema</h3>
+            <div class="metrics-row">
+              <div class="metric-card"><div class="metric-icon" style="background:linear-gradient(135deg,#a29bfe,#6C5CE7);">👥</div><div class="metric-info"><span class="metric-value">240</span><span class="metric-label">Total usuarios</span><span class="metric-trend metric-up">▲ 18 este mes</span></div></div>
+              <div class="metric-card"><div class="metric-icon" style="background:linear-gradient(135deg,#55efc4,#00b894);">📅</div><div class="metric-info"><span class="metric-value">87</span><span class="metric-label">Eventos publicados</span><span class="metric-trend metric-up">▲ 24 esta semana</span></div></div>
+              <div class="metric-card"><div class="metric-icon" style="background:linear-gradient(135deg,#FDCB6E,#e17055);">💬</div><div class="metric-info"><span class="metric-value">342</span><span class="metric-label">Contactos WhatsApp</span><span class="metric-trend metric-up">▲ 12% mes</span></div></div>
+              <div class="metric-card"><div class="metric-icon" style="background:linear-gradient(135deg,#fd79a8,#e84393);">🚫</div><div class="metric-info"><span class="metric-value">3</span><span class="metric-label">Usuarios suspendidos</span><span class="metric-trend" style="color:var(--gray-500);">Sin cambios</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="../../global/components.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

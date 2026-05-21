@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FestiPro · Tablón de Eventos</title>
+  <meta name="description" content="Anuncios de eventos en Bolivia buscando talento musical.">
+  <link rel="stylesheet" href="../../../global/styles.css">
+  <link rel="stylesheet" href="eventos.css">
+</head>
+<body class="page-wrapper" data-base="../../../" data-active-page="eventos">
+
+  <div id="header-placeholder"></div>
+
+  <main class="main-content page">
+
+    <div class="events-page-header">
+      <div class="container">
+        <div class="events-header-top">
+          <div>
+            <h1 class="section-title" style="font-size:2rem;">Tablón de Eventos</h1>
+            <p class="section-subtitle">Anfitriones publicando búsquedas de talento · <strong id="events-count" style="color:var(--purple);">24 eventos activos</strong></p>
+          </div>
+          <a href="../../auth/login.html" class="btn btn-primary" id="btn-publish-event">+ Publicar mi Evento</a>
+        </div>
+        <div class="events-search-bar">
+          <div class="search-input-wrap" style="max-width:100%;">
+            <span class="search-icon" style="font-size:18px;">🔍</span>
+            <input type="search" class="events-search-input" id="events-search" placeholder="Busca: 'Fiesta de Comadres', 'Entrada de la Virgen', 'Boda civil'...">
+            <button class="events-search-btn" id="events-search-btn">Buscar</button>
+          </div>
+        </div>
+        <div class="events-filter-pills" role="group">
+          <button class="events-pill active" id="epill-all"    onclick="filterEvents('all',this)">Todos</button>
+          <button class="events-pill" id="epill-open"   onclick="filterEvents('open',this)">🟢 Abiertos</button>
+          <button class="events-pill" id="epill-nego"   onclick="filterEvents('nego',this)">🟡 En negociación</button>
+          <button class="events-pill" id="epill-closed" onclick="filterEvents('closed',this)">⛔ Cerrados</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container events-layout">
+      <div class="events-list" id="events-list">
+
+        <article class="event-listing-card card" id="ev-1" data-status="open">
+          <div class="elc-status-bar elc-open"></div>
+          <div class="elc-body">
+            <div class="elc-left">
+              <div class="elc-top"><span class="badge badge-open elc-badge">● ABIERTO</span><span class="elc-category badge badge-purple">🎺 Banda de Bronce</span><span class="elc-date">📅 23 Jun 2026</span></div>
+              <h2 class="elc-title">Busco Banda de Bronce para Recepción Social</h2>
+              <p class="elc-desc">Evento social en el Salón Imperial, zona central de Sucre. Se requiere banda de 8 a 12 músicos con repertorio variado para 4 horas de actuación.</p>
+              <div class="elc-meta"><span class="elc-meta-item">📍 Sucre - Zona Central</span><span class="elc-meta-item">⏱️ 4 horas</span><span class="elc-meta-item">👤 Carlos M.</span></div>
+            </div>
+            <div class="elc-right">
+              <div class="elc-budget"><span class="elc-budget-label">Presupuesto</span><span class="elc-budget-amount">1.500 Bs</span></div>
+              <a href="https://wa.me/59170000001" class="btn btn-primary" id="ev-cta-1" target="_blank" rel="noopener">💬 Contactar Anfitrión</a>
+              <button class="btn btn-ghost btn-sm elc-save-btn" id="ev-save-1" onclick="saveEvent(this)">🔖 Guardar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-listing-card card" id="ev-2" data-status="open">
+          <div class="elc-status-bar elc-open"></div>
+          <div class="elc-body">
+            <div class="elc-left">
+              <div class="elc-top"><span class="badge badge-open elc-badge">● ABIERTO</span><span class="elc-category badge badge-purple">🎧 DJ</span><span class="elc-date">📅 2 Jul 2026</span></div>
+              <h2 class="elc-title">DJ para Fiesta de Comadres — Boda Civil en Yotala</h2>
+              <p class="elc-desc">Busco DJ profesional con equipo completo (sonido + luces) para boda civil de 150 personas. Mezcla de géneros modernos y folklore.</p>
+              <div class="elc-meta"><span class="elc-meta-item">📍 Yotala</span><span class="elc-meta-item">⏱️ 6 horas</span><span class="elc-meta-item">👤 Ana R.</span></div>
+            </div>
+            <div class="elc-right">
+              <div class="elc-budget"><span class="elc-budget-label">Presupuesto</span><span class="elc-budget-amount">900 Bs</span></div>
+              <a href="https://wa.me/59170000002" class="btn btn-primary" id="ev-cta-2" target="_blank" rel="noopener">💬 Contactar Anfitrión</a>
+              <button class="btn btn-ghost btn-sm elc-save-btn" id="ev-save-2" onclick="saveEvent(this)">🔖 Guardar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-listing-card card" id="ev-3" data-status="open">
+          <div class="elc-status-bar elc-open"></div>
+          <div class="elc-body">
+            <div class="elc-left">
+              <div class="elc-top"><span class="badge badge-open elc-badge">● ABIERTO</span><span class="elc-category badge badge-purple">🪘 Folklore</span><span class="elc-date">📅 15 Ago 2026</span></div>
+              <h2 class="elc-title">Entrada de la Virgen de Guadalupe — Grupo Folklórico</h2>
+              <p class="elc-desc">Necesito grupo folklórico completo con mínimo 12 integrantes para la entrada de la Virgen en Tarabuco. Repertorio tradicional chuquisaqueño.</p>
+              <div class="elc-meta"><span class="elc-meta-item">📍 Tarabuco</span><span class="elc-meta-item">⏱️ Todo el día</span><span class="elc-meta-item">👤 Pedro T.</span></div>
+            </div>
+            <div class="elc-right">
+              <div class="elc-budget"><span class="elc-budget-label">Presupuesto</span><span class="elc-budget-amount">2.200 Bs</span></div>
+              <a href="https://wa.me/59170000003" class="btn btn-primary" id="ev-cta-3" target="_blank" rel="noopener">💬 Contactar Anfitrión</a>
+              <button class="btn btn-ghost btn-sm elc-save-btn" id="ev-save-3" onclick="saveEvent(this)">🔖 Guardar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-listing-card card" id="ev-4" data-status="nego">
+          <div class="elc-status-bar elc-nego"></div>
+          <div class="elc-body">
+            <div class="elc-left">
+              <div class="elc-top"><span class="badge elc-badge" style="background:#FFF8E7;color:#E17055;">🟡 EN NEGOCIACIÓN</span><span class="elc-category badge badge-purple">🎤 Animador</span><span class="elc-date">📅 30 Jun 2026</span></div>
+              <h2 class="elc-title">Animador para Quinceañero — Fiesta de 15 Años</h2>
+              <p class="elc-desc">Se busca animador profesional con experiencia en quinceañeros. Zona Norte de Sucre, local propio.</p>
+              <div class="elc-meta"><span class="elc-meta-item">📍 Sucre Norte</span><span class="elc-meta-item">⏱️ 3 horas</span><span class="elc-meta-item">👤 Sonia V.</span></div>
+            </div>
+            <div class="elc-right">
+              <div class="elc-budget"><span class="elc-budget-label">Presupuesto</span><span class="elc-budget-amount">450 Bs</span></div>
+              <button class="btn btn-primary" disabled style="opacity:.5;cursor:not-allowed;">En negociación</button>
+              <button class="btn btn-ghost btn-sm elc-save-btn" id="ev-save-4" onclick="saveEvent(this)">🔖 Guardar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-listing-card card elc-closed-card" id="ev-5" data-status="closed">
+          <div class="elc-status-bar elc-closed-bar"></div>
+          <div class="elc-body">
+            <div class="elc-left">
+              <div class="elc-top"><span class="badge badge-closed elc-badge">⛔ CERRADO</span><span class="elc-category badge" style="background:var(--gray-100);color:var(--gray-600);">🎧 DJ</span><span class="elc-date">📅 5 May 2026</span></div>
+              <h2 class="elc-title" style="color:var(--gray-500);">DJ para Graduación Universitaria (USFX)</h2>
+              <p class="elc-desc" style="color:var(--gray-400);">Evento finalizado. ¡Gracias a todos los interesados!</p>
+              <div class="elc-meta"><span class="elc-meta-item" style="color:var(--gray-400);">📍 Sucre</span></div>
+            </div>
+            <div class="elc-right">
+              <div class="elc-budget"><span class="elc-budget-label">Presupuesto</span><span class="elc-budget-amount" style="color:var(--gray-500);">1.100 Bs</span></div>
+              <button class="btn btn-sm" style="background:var(--gray-200);color:var(--gray-500);cursor:not-allowed;" disabled>Cerrado</button>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /events-list -->
+
+      <aside class="events-sidebar" id="events-sidebar">
+        <div class="events-tip-card card">
+          <h3 style="font-size:1rem;font-weight:800;color:var(--gray-900);margin-bottom:10px;">💡 Consejos</h3>
+          <ul style="display:flex;flex-direction:column;gap:10px;">
+            <li style="font-size:.85rem;color:var(--gray-600);display:flex;gap:8px;"><span>📝</span>Describe tu evento con detalle</li>
+            <li style="font-size:.85rem;color:var(--gray-600);display:flex;gap:8px;"><span>💰</span>Incluye el presupuesto</li>
+            <li style="font-size:.85rem;color:var(--gray-600);display:flex;gap:8px;"><span>📅</span>Publica con 2 semanas de anticipación</li>
+          </ul>
+        </div>
+        <div class="events-cta-card">
+          <h3>¿Eres artista?</h3>
+          <p>Encuentra oportunidades de trabajo directamente aquí.</p>
+          <a href="../../auth/login.html" class="btn btn-primary btn-sm" id="sidebar-talent-register" style="width:100%;justify-content:center;margin-top:12px;">Crear mi perfil</a>
+        </div>
+        <div class="events-stats-card card" style="padding:20px;">
+          <h3 style="font-size:.9rem;font-weight:700;color:var(--gray-700);margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px;">Esta semana</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.88rem;color:var(--gray-600);">Eventos publicados</span><strong style="color:var(--purple);font-size:1.1rem;">24</strong></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.88rem;color:var(--gray-600);">Contactos realizados</span><strong style="color:var(--success);font-size:1.1rem;">87</strong></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.88rem;color:var(--gray-600);">Eventos cerrados</span><strong style="color:var(--coral);font-size:1.1rem;">11</strong></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../../../global/components.js"></script>
+  <script src="eventos.js"></script>
+</body>
+</html>

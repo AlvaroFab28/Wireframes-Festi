@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del Organizador · FestiPro</title>
+  <meta name="description" content="Panel privado del anfitrión en FestiPro.">
+  <link rel="stylesheet" href="../../../global/styles.css">
+  <link rel="stylesheet" href="../../../global/dashboard.css">
+  <link rel="stylesheet" href="dashboard-anfitrion.css">
+</head>
+<body class="page-wrapper" data-base="../../../" data-active-page="">
+  <div id="header-placeholder"></div>
+  <main class="main-content page">
+    <div class="dashboard-layout">
+
+      <aside class="dash-sidebar" id="host-sidebar">
+        <div class="dash-sidebar-inner">
+          <div class="dash-user-card">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--coral));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.2rem;flex-shrink:0;">JM</div>
+            <div><h3 class="dash-user-name">Juan Mamani</h3><span class="badge badge-coral" style="font-size:.75rem;">🎪 Anfitrión</span></div>
+          </div>
+          <nav class="dash-nav">
+            <a href="#" class="dash-nav-item active" id="hnav-overview" onclick="switchHostTab('overview',this)"><span class="dash-nav-icon">📊</span> Resumen</a>
+            <a href="#" class="dash-nav-item" id="hnav-events"   onclick="switchHostTab('events',this)"><span class="dash-nav-icon">📅</span> Mis Eventos</a>
+            <a href="#" class="dash-nav-item" id="hnav-saved"    onclick="switchHostTab('saved',this)"><span class="dash-nav-icon">❤️</span> Artistas Guardados</a>
+          </nav>
+          <div class="dash-sidebar-footer">
+            <a href="../../publico/eventos/eventos.html" class="btn btn-primary btn-sm" id="host-new-event-sidebar" style="width:100%;justify-content:center;">+ Nuevo Evento</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="dash-main">
+        <div class="dash-page-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div><h1 class="dash-page-title">Panel del Organizador</h1><p class="dash-page-sub">Bienvenido de vuelta, Juan 👋</p></div>
+          <a href="../../publico/eventos/eventos.html" class="btn btn-primary" id="host-new-event-top">+ Nuevo Evento</a>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div class="dash-tab-panel" id="htab-overview">
+          <div class="metrics-row" style="grid-template-columns:repeat(3,1fr);">
+            <div class="metric-card"><div class="metric-icon" style="background:linear-gradient(135deg,#a29bfe,#6C5CE7);">📅</div><div class="metric-info"><span class="metric-value">3</span><span class="metric-label">Eventos activos</span><span class="metric-trend metric-up">2 abiertos</span></div></div>
+            <div class="metric-card"><div class="metric-icon" style="background:linear-gradient(135deg,#fd79a8,#e84393);">❤️</div><div class="metric-info"><span class="metric-value">8</span><span class="metric-label">Artistas guardados</span><span class="metric-trend metric-up">+2 esta semana</span></div></div>
+            <div class="metric-card"><div class="metric-icon" style="background:linear-gradient(135deg,#55efc4,#00b894);">✅</div><div class="metric-info"><span class="metric-value">5</span><span class="metric-label">Eventos realizados</span><span class="metric-trend" style="color:var(--success);">¡Buen historial!</span></div></div>
+          </div>
+
+          <div class="dash-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <h3 class="dash-card-title" style="margin-bottom:0;">📅 Mis Próximos Eventos</h3>
+              <button class="btn btn-ghost btn-sm" onclick="switchHostTab('events',document.getElementById('hnav-events'))">Ver todos →</button>
+            </div>
+            <div class="event-row" id="host-ev-1"><div class="event-row-icon" style="background:#E8FDF7;">💍</div><div class="event-row-info"><div class="event-row-title">Boda civil en el Castillo de la Glorieta</div><div class="event-row-meta">📅 12 Jul 2026 · 📍 Sucre · 2.500 Bs</div></div><div class="event-row-actions"><span class="badge badge-open">● ABIERTO</span><button class="btn btn-ghost btn-sm" id="host-ev-1-edit">Editar</button></div></div>
+            <div class="event-row" id="host-ev-2"><div class="event-row-icon" style="background:#FFF8E7;">🎂</div><div class="event-row-info"><div class="event-row-title">Quinceañero Sofía · Salón Las Brisas</div><div class="event-row-meta">📅 28 Jun 2026 · 📍 Sucre Norte · 1.000 Bs</div></div><div class="event-row-actions"><span class="badge" style="background:#FFF8E7;color:#E17055;">🟡 NEGOCIACIÓN</span><button class="btn btn-ghost btn-sm" id="host-ev-2-edit">Editar</button></div></div>
+            <div class="event-row" id="host-ev-3"><div class="event-row-icon" style="background:var(--purple-subtle);">🎉</div><div class="event-row-info"><div class="event-row-title">Reunión anual empresa · Auditorio Municipal</div><div class="event-row-meta">📅 5 Ago 2026 · 📍 Sucre Centro · 3.000 Bs</div></div><div class="event-row-actions"><span class="badge badge-open">● ABIERTO</span><button class="btn btn-ghost btn-sm" id="host-ev-3-edit">Editar</button></div></div>
+          </div>
+
+          <div class="dash-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <h3 class="dash-card-title" style="margin-bottom:0;">❤️ Artistas Guardados</h3>
+              <button class="btn btn-ghost btn-sm" onclick="switchHostTab('saved',document.getElementById('hnav-saved'))">Ver todos →</button>
+            </div>
+            <div class="saved-artists-grid">
+              <div class="saved-artist-card" id="sac-1"><img src="https://picsum.photos/seed/mariachi2/300/110" alt="Mariachi Los Charcas" class="sac-img"><button class="sac-fav" id="sac-fav-1" onclick="removeSaved(this)">❤️</button><div class="sac-body"><div class="sac-name">Mariachi Los Charcas</div><div class="sac-cat">🎻 Mariachi · 1.200 Bs</div><a href="https://wa.me/59170000010" class="sac-contact" target="_blank" id="sac-wa-1">💬 WhatsApp</a></div></div>
+              <div class="saved-artist-card" id="sac-2"><img src="https://picsum.photos/seed/djkory2/300/110" alt="DJ Kory" class="sac-img"><button class="sac-fav" id="sac-fav-2" onclick="removeSaved(this)">❤️</button><div class="sac-body"><div class="sac-name">DJ Kory</div><div class="sac-cat">🎧 DJ · 800 Bs</div><a href="https://wa.me/59170000011" class="sac-contact" target="_blank" id="sac-wa-2">💬 WhatsApp</a></div></div>
+              <div class="saved-artist-card" id="sac-3"><img src="https://picsum.photos/seed/charango2/300/110" alt="Grupo Charango Mágico" class="sac-img"><button class="sac-fav" id="sac-fav-3" onclick="removeSaved(this)">❤️</button><div class="sac-body"><div class="sac-name">Grupo Charango Mágico</div><div class="sac-cat">🪘 Folklore · 500 Bs</div><a href="https://wa.me/59170000012" class="sac-contact" target="_blank" id="sac-wa-3">💬 WhatsApp</a></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENTS TAB -->
+        <div class="dash-tab-panel hidden" id="htab-events">
+          <div class="dash-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><h3 class="dash-card-title" style="margin-bottom:0;">📅 Todos mis Eventos</h3><a href="../../publico/eventos/eventos.html" class="btn btn-primary btn-sm">+ Nuevo Evento</a></div>
+            <div class="event-row"><div class="event-row-icon" style="background:#E8FDF7;">💍</div><div class="event-row-info"><div class="event-row-title">Boda civil en el Castillo de la Glorieta</div><div class="event-row-meta">📅 12 Jul 2026 · 2.500 Bs</div></div><div class="event-row-actions"><span class="badge badge-open">● ABIERTO</span><button class="btn btn-ghost btn-sm">✏️ Editar</button><button class="btn btn-sm" style="background:var(--coral-light);color:var(--coral);" onclick="deleteEvent(this)">🗑️</button></div></div>
+            <div class="event-row"><div class="event-row-icon" style="background:#FFF8E7;">🎂</div><div class="event-row-info"><div class="event-row-title">Quinceañero Sofía · Salón Las Brisas</div><div class="event-row-meta">📅 28 Jun 2026 · 1.000 Bs</div></div><div class="event-row-actions"><span class="badge" style="background:#FFF8E7;color:#E17055;">🟡 NEGOCIACIÓN</span><button class="btn btn-ghost btn-sm">✏️ Editar</button><button class="btn btn-sm" style="background:var(--coral-light);color:var(--coral);" onclick="deleteEvent(this)">🗑️</button></div></div>
+            <div class="event-row" style="opacity:.5;"><div class="event-row-icon" style="background:var(--gray-100);">🎓</div><div class="event-row-info"><div class="event-row-title">Graduación familiar USFX</div><div class="event-row-meta">📅 15 May 2026 · Realizado ✓</div></div><div class="event-row-actions"><span class="badge badge-closed">⛔ CERRADO</span></div></div>
+          </div>
+        </div>
+
+        <!-- SAVED TAB -->
+        <div class="dash-tab-panel hidden" id="htab-saved">
+          <div class="dash-card">
+            <h3 class="dash-card-title">❤️ Artistas Guardados (8)</h3>
+            <div class="saved-artists-grid" style="grid-template-columns:repeat(4,1fr);">
+              <div class="saved-artist-card"><img src="https://picsum.photos/seed/mariachi2/300/110" alt="Mariachi Los Charcas" class="sac-img"><button class="sac-fav" onclick="removeSaved(this)">❤️</button><div class="sac-body"><div class="sac-name">Mariachi Los Charcas</div><div class="sac-cat">🎻 · 1.200 Bs</div><a href="https://wa.me/59170000010" class="sac-contact" target="_blank">💬 WhatsApp</a></div></div>
+              <div class="saved-artist-card"><img src="https://picsum.photos/seed/djkory2/300/110" alt="DJ Kory" class="sac-img"><button class="sac-fav" onclick="removeSaved(this)">❤️</button><div class="sac-body"><div class="sac-name">DJ Kory</div><div class="sac-cat">🎧 · 800 Bs</div><a href="https://wa.me/59170000011" class="sac-contact" target="_blank">💬 WhatsApp</a></div></div>
+              <div class="saved-artist-card"><img src="https://picsum.photos/seed/charango2/300/110" alt="Grupo Charango Mágico" class="sac-img"><button class="sac-fav" onclick="removeSaved(this)">❤️</button><div class="sac-body"><div class="sac-name">Grupo Charango Mágico</div><div class="sac-cat">🪘 · 500 Bs</div><a href="https://wa.me/59170000012" class="sac-contact" target="_blank">💬 WhatsApp</a></div></div>
+              <div class="saved-artist-card"><img src="https://picsum.photos/seed/animadora2/300/110" alt="Animadora Liz" class="sac-img"><button class="sac-fav" onclick="removeSaved(this)">❤️</button><div class="sac-body"><div class="sac-name">Animadora Liz</div><div class="sac-cat">🎤 · 350 Bs</div><a href="https://wa.me/59170000013" class="sac-contact" target="_blank">💬 WhatsApp</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="../../../global/components.js"></script>
+  <script src="dashboard-anfitrion.js"></script>
+</body>
+</html>

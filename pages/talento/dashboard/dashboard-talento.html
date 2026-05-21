@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Oficina · Dashboard Artista · FestiPro</title>
+  <meta name="description" content="Panel privado del artista en FestiPro.">
+  <link rel="stylesheet" href="../../../global/styles.css">
+  <link rel="stylesheet" href="../../../global/dashboard.css">
+</head>
+<body class="page-wrapper" data-base="../../../" data-active-page="">
+  <div id="header-placeholder"></div>
+  <main class="main-content page">
+    <div class="dashboard-layout">
+
+      <aside class="dash-sidebar" id="dash-sidebar">
+        <div class="dash-sidebar-inner">
+          <div class="dash-user-card">
+            <img src="https://picsum.photos/seed/mariachi-avatar/80/80" alt="Mariachi Los Charcas" class="dash-user-avatar">
+            <div><h3 class="dash-user-name">Mariachi Los Charcas</h3><span class="badge badge-purple" style="font-size:.75rem;">🎻 Mariachi</span></div>
+          </div>
+          <nav class="dash-nav">
+            <a href="#" class="dash-nav-item active" id="dnav-overview" onclick="switchDashTab('overview',this)"><span class="dash-nav-icon">📊</span> Resumen</a>
+            <a href="#" class="dash-nav-item" id="dnav-profile" onclick="switchDashTab('profile',this)"><span class="dash-nav-icon">✏️</span> Mi Perfil</a>
+            <a href="#" class="dash-nav-item" id="dnav-gallery" onclick="switchDashTab('gallery',this)"><span class="dash-nav-icon">🖼️</span> Portafolio</a>
+          </nav>
+          <div class="dash-sidebar-footer">
+            <a href="../perfil/perfil-talento.html" class="btn btn-ghost btn-sm" id="btn-preview-public" style="width:100%;justify-content:center;">👁️ Vista Previa Pública</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="dash-main" id="dash-main">
+        <div class="dash-page-header"><h1 class="dash-page-title">Mi Oficina</h1><p class="dash-page-sub">Gestiona tu perfil y disponibilidad</p></div>
+
+        <!-- OVERVIEW -->
+        <div class="dash-tab-panel active" id="tab-overview">
+          <div class="avail-banner" id="avail-banner">
+            <div class="avail-banner-left"><div class="avail-icon" id="avail-icon">🟢</div><div><h2 class="avail-title" id="avail-title">Estás Disponible</h2><p class="avail-subtitle" id="avail-subtitle">Los anfitriones pueden ver tu perfil y contactarte.</p></div></div>
+            <label class="toggle" id="avail-toggle-label" aria-label="Cambiar disponibilidad"><input type="checkbox" id="avail-toggle" checked onchange="toggleAvailability(this)"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="metrics-row" id="metrics-row">
+            <div class="metric-card" id="metric-views"><div class="metric-icon" style="background:linear-gradient(135deg,#a29bfe,#6C5CE7);">👁️</div><div class="metric-info"><span class="metric-value">1,248</span><span class="metric-label">Vistas del perfil</span><span class="metric-trend metric-up">▲ 12% esta semana</span></div></div>
+            <div class="metric-card" id="metric-contacts"><div class="metric-icon" style="background:linear-gradient(135deg,#55efc4,#00b894);">💬</div><div class="metric-info"><span class="metric-value">34</span><span class="metric-label">Consultas recibidas</span><span class="metric-trend metric-up">▲ 8% este mes</span></div></div>
+            <div class="metric-card" id="metric-fav"><div class="metric-icon" style="background:linear-gradient(135deg,#fd79a8,#e84393);">❤️</div><div class="metric-info"><span class="metric-value">89</span><span class="metric-label">En favoritos</span><span class="metric-trend metric-up">▲ 5 nuevos</span></div></div>
+            <div class="metric-card" id="metric-rating"><div class="metric-icon" style="background:linear-gradient(135deg,#FDCB6E,#e17055);">⭐</div><div class="metric-info"><span class="metric-value">5.0</span><span class="metric-label">Calificación promedio</span><span class="metric-trend" style="color:var(--success);">41 reseñas</span></div></div>
+          </div>
+          <div class="dash-card" id="dash-tips">
+            <h3 class="dash-card-title">💡 Consejos para destacar</h3>
+            <ul class="tips-list"><li class="tip-item tip-done"><span>✅</span> Foto de perfil subida</li><li class="tip-item tip-done"><span>✅</span> Biografía completada</li><li class="tip-item tip-done"><span>✅</span> Precio base establecido</li><li class="tip-item"><span class="tip-pending">⚪</span> Agrega un video de YouTube</li><li class="tip-item"><span class="tip-pending">⚪</span> Sube al menos 5 fotos</li></ul>
+            <div class="profile-completeness"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:.85rem;font-weight:600;color:var(--gray-700);">Perfil completado</span><span style="font-size:.85rem;font-weight:700;color:var(--purple);">60%</span></div><div style="background:var(--gray-200);height:8px;border-radius:4px;"><div style="background:var(--purple);width:60%;height:100%;border-radius:4px;"></div></div></div>
+          </div>
+        </div>
+
+        <!-- PROFILE EDIT -->
+        <div class="dash-tab-panel hidden" id="tab-profile">
+          <div class="dash-card" id="dash-profile-form">
+            <h3 class="dash-card-title">✏️ Editar mi Perfil</h3>
+            <form id="profile-edit-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-group"><label class="form-label" for="edit-artist-name">Nombre Artístico</label><input type="text" class="form-control" id="edit-artist-name" value="Mariachi Los Charcas"></div>
+                <div class="form-group"><label class="form-label" for="edit-category">Categoría</label><select class="form-control" id="edit-category"><option>🎻 Mariachi</option><option>🎧 DJ</option><option>🪘 Música Folklórica</option><option>🎺 Banda de Bronce</option><option>🎤 Animador</option></select></div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group"><label class="form-label" for="edit-price">Precio Base (Bs)</label><div style="position:relative;"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--purple);">Bs</span><input type="number" class="form-control" id="edit-price" value="1200" style="padding-left:40px;"></div></div>
+                <div class="form-group"><label class="form-label" for="edit-location">Ubicación</label><select class="form-control" id="edit-location"><option selected>Yotala, Sucre</option><option>Sucre - Zona Central</option><option>Sucre - Zona Norte</option><option>Tarabuco</option></select></div>
+              </div>
+              <div class="form-group"><label class="form-label" for="edit-whatsapp">WhatsApp</label><div style="position:relative;"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);">💬</span><input type="tel" class="form-control" id="edit-whatsapp" value="+591 70000010" style="padding-left:40px;"></div><small style="font-size:.78rem;color:var(--gray-500);margin-top:5px;display:block;">Este número recibirá los contactos de los anfitriones.</small></div>
+              <div class="form-group"><label class="form-label" for="edit-bio">Descripción / Biografía</label><textarea class="form-control" id="edit-bio" rows="5">Mariachi Los Charcas nació en el corazón de Yotala hace más de 15 años, con la misión de llevar la calidez del mariachi auténtico a cada rincón de Chuquisaca.</textarea></div>
+              <div class="form-group"><label class="form-label">Foto de Perfil</label><div class="upload-zone" id="upload-profile-photo" onclick="document.getElementById('file-profile').click()"><img src="https://picsum.photos/seed/mariachi-avatar/80/80" alt="Actual" style="width:64px;height:64px;border-radius:50%;object-fit:cover;"><div><p style="font-weight:700;color:var(--gray-800);">Cambiar foto de perfil</p><p style="font-size:.82rem;color:var(--gray-500);">JPG, PNG · Máx 5MB</p></div><input type="file" id="file-profile" accept="image/*" style="display:none;" onchange="previewUpload(this)"></div></div>
+              <div class="form-group"><label class="form-label">Foto de Portada</label><div class="upload-zone upload-zone-wide" onclick="document.getElementById('file-cover').click()"><span style="font-size:2rem;">🖼️</span><div><p style="font-weight:700;color:var(--gray-800);">Subir foto de portada</p><p style="font-size:.82rem;color:var(--gray-500);">Recomendado 1400×400px</p></div><input type="file" id="file-cover" accept="image/*" style="display:none;"></div></div>
+              <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px;">
+                <button type="button" class="btn btn-ghost" id="btn-cancel-edit">Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="btn-save-profile">Guardar cambios</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="dash-tab-panel hidden" id="tab-gallery">
+          <div class="dash-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <h3 class="dash-card-title" style="margin-bottom:0;">🖼️ Mi Portafolio</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-add-photo" onclick="document.getElementById('file-gallery').click()">+ Agregar fotos</button>
+              <input type="file" id="file-gallery" accept="image/*" multiple style="display:none;">
+            </div>
+            <div class="gallery-manage-grid" id="gallery-manage-grid">
+              <div class="gm-item" id="gm-1"><img src="https://picsum.photos/seed/mg1/200/200" alt="Foto 1" class="gm-img"><div class="gm-overlay"><button class="gm-del-btn" id="gm-del-1" onclick="deleteGalleryItem(this)">🗑️</button></div></div>
+              <div class="gm-item" id="gm-2"><img src="https://picsum.photos/seed/mg2/200/200" alt="Foto 2" class="gm-img"><div class="gm-overlay"><button class="gm-del-btn" id="gm-del-2" onclick="deleteGalleryItem(this)">🗑️</button></div></div>
+              <div class="gm-item" id="gm-3"><img src="https://picsum.photos/seed/mg3/200/200" alt="Foto 3" class="gm-img"><div class="gm-overlay"><button class="gm-del-btn" id="gm-del-3" onclick="deleteGalleryItem(this)">🗑️</button></div></div>
+              <div class="gm-item" id="gm-4"><img src="https://picsum.photos/seed/mg4/200/200" alt="Foto 4" class="gm-img"><div class="gm-overlay"><button class="gm-del-btn" id="gm-del-4" onclick="deleteGalleryItem(this)">🗑️</button></div></div>
+              <div class="gm-add" id="gm-add" onclick="document.getElementById('file-gallery').click()"><span>+</span><p>Agregar foto</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="../../../global/components.js"></script>
+  <script src="dashboard-talento.js"></script>
+</body>
+</html>

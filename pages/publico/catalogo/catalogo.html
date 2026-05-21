@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FestiPro · Catálogo de Artistas</title>
+  <meta name="description" content="Encuentra músicos, DJs y animadores locales en Bolivia. Filtra por categoría, precio y ubicación.">
+  <link rel="stylesheet" href="../../../global/styles.css">
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+<body class="page-wrapper" data-base="../../../" data-active-page="catalogo">
+
+  <div id="header-placeholder"></div>
+
+  <main class="main-content page">
+
+    <div class="catalog-page-header">
+      <div class="container">
+        <h1 class="catalog-page-title">Catálogo de Artistas</h1>
+        <p class="catalog-page-sub">Encuentra el talento perfecto para tu evento · <strong id="result-count" style="color:var(--purple);">47 artistas</strong> disponibles</p>
+      </div>
+    </div>
+
+    <div class="container catalog-layout">
+
+      <!-- SIDEBAR FILTROS -->
+      <aside class="catalog-sidebar" id="catalog-sidebar" aria-label="Filtros de búsqueda">
+        <div class="filter-card">
+          <div class="filter-header"><h2 class="filter-title">Filtros</h2><button class="filter-reset" id="btn-reset-filters">Limpiar</button></div>
+
+          <div class="filter-section" id="filter-category">
+            <h3 class="filter-section-title">Categoría</h3>
+            <div class="filter-options">
+              <label class="filter-checkbox" id="fcat-all"><input type="radio" name="category" value="" checked><span class="filter-checkbox-label">Todas las categorías</span></label>
+              <label class="filter-checkbox" id="fcat-folklore"><input type="radio" name="category" value="folklore"><span class="filter-checkbox-label">🪘 Música Folklórica <em>48</em></span></label>
+              <label class="filter-checkbox" id="fcat-dj"><input type="radio" name="category" value="dj"><span class="filter-checkbox-label">🎧 DJs <em>35</em></span></label>
+              <label class="filter-checkbox" id="fcat-bronce"><input type="radio" name="category" value="bronce"><span class="filter-checkbox-label">🎺 Bandas de Bronce <em>22</em></span></label>
+              <label class="filter-checkbox" id="fcat-mariachi"><input type="radio" name="category" value="mariachi"><span class="filter-checkbox-label">🎻 Mariachis <em>14</em></span></label>
+              <label class="filter-checkbox" id="fcat-animador"><input type="radio" name="category" value="animador"><span class="filter-checkbox-label">🎤 Animadores <em>31</em></span></label>
+            </div>
+          </div>
+          <div class="filter-divider"></div>
+
+          <div class="filter-section" id="filter-price">
+            <h3 class="filter-section-title">Precio (Bolivianos)</h3>
+            <div class="price-range-display"><span id="price-min-label">200 Bs</span><span id="price-max-label">5000 Bs</span></div>
+            <input type="range" id="price-range-max" class="price-range" min="200" max="5000" step="100" value="5000" aria-label="Precio máximo">
+            <div class="price-presets">
+              <button class="price-preset" id="price-preset-1" onclick="setPricePreset(500,this)">Hasta 500 Bs</button>
+              <button class="price-preset" id="price-preset-2" onclick="setPricePreset(1500,this)">Hasta 1500 Bs</button>
+              <button class="price-preset" id="price-preset-3" onclick="setPricePreset(5000,this)">Todos</button>
+            </div>
+          </div>
+          <div class="filter-divider"></div>
+
+          <div class="filter-section" id="filter-location">
+            <h3 class="filter-section-title">Ubicación</h3>
+            <div class="filter-options">
+              <label class="filter-checkbox" id="floc-all"><input type="radio" name="location" value="" checked><span class="filter-checkbox-label">Todas las zonas</span></label>
+              <label class="filter-checkbox" id="floc-centro"><input type="radio" name="location" value="centro"><span class="filter-checkbox-label">📍 Sucre - Zona Central</span></label>
+              <label class="filter-checkbox" id="floc-norte"><input type="radio" name="location" value="norte"><span class="filter-checkbox-label">📍 Sucre - Zona Norte</span></label>
+              <label class="filter-checkbox" id="floc-yotala"><input type="radio" name="location" value="yotala"><span class="filter-checkbox-label">📍 Yotala</span></label>
+              <label class="filter-checkbox" id="floc-tarabuco"><input type="radio" name="location" value="tarabuco"><span class="filter-checkbox-label">📍 Tarabuco</span></label>
+            </div>
+          </div>
+          <div class="filter-divider"></div>
+
+          <div class="filter-section" id="filter-availability">
+            <h3 class="filter-section-title">Disponibilidad</h3>
+            <label class="toggle-wrap filter-toggle" id="filter-available-toggle">
+              <label class="toggle"><input type="checkbox" id="filter-available" checked><span class="toggle-slider"></span></label>
+              <span style="font-size:.9rem;font-weight:600;color:var(--gray-700);">Solo disponibles</span>
+            </label>
+          </div>
+
+          <button class="btn btn-secondary" id="btn-apply-filters" style="width:100%;margin-top:20px;">Aplicar filtros</button>
+        </div>
+      </aside>
+
+      <!-- CATÁLOGO PRINCIPAL -->
+      <div class="catalog-main">
+        <div class="catalog-controls">
+          <div class="catalog-sort">
+            <label class="form-label" for="sort-select" style="margin:0;font-size:.88rem;">Ordenar por:</label>
+            <select class="sort-select" id="sort-select"><option value="rating">Mayor calificación</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="newest">Más recientes</option></select>
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" id="view-grid" aria-label="Vista cuadrícula">▦</button>
+            <button class="view-btn" id="view-list" aria-label="Vista lista">≡</button>
+          </div>
+        </div>
+
+        <div class="active-filters" id="active-filters" aria-live="polite">
+          <span class="filter-pill" id="pill-available">🟢 Disponibles <button onclick="this.parentElement.remove()">×</button></span>
+        </div>
+
+        <div class="talent-grid" id="talent-grid" aria-label="Artistas disponibles">
+          <article class="catalog-talent-card card" id="catalog-card-1">
+            <div class="ctc-img-wrap"><img src="https://picsum.photos/seed/charango2/400/260" alt="Grupo Charango Mágico" class="ctc-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="cat-fav-1" onclick="toggleFavorite(this,'cat-1')" aria-label="Favorito">🤍</button></div>
+            <div class="ctc-body"><div class="ctc-top"><h3 class="ctc-name">Grupo Charango Mágico</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-text">4.9 (23)</span></div></div><p class="ctc-category">🪘 Música Folklórica</p><p class="ctc-location">📍 Sucre - Zona Central</p><p class="ctc-price">Desde <strong>500 Bs</strong></p><a href="../../talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm ctc-cta" id="ctc-cta-1">Ver perfil</a></div>
+          </article>
+          <article class="catalog-talent-card card" id="catalog-card-2">
+            <div class="ctc-img-wrap"><img src="https://picsum.photos/seed/djkory2/400/260" alt="DJ Kory" class="ctc-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="cat-fav-2" onclick="toggleFavorite(this,'cat-2')" aria-label="Favorito">🤍</button></div>
+            <div class="ctc-body"><div class="ctc-top"><h3 class="ctc-name">DJ Kory</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star half">★</span><span class="rating-text">4.7 (18)</span></div></div><p class="ctc-category">🎧 DJ</p><p class="ctc-location">📍 Sucre Centro</p><p class="ctc-price">Desde <strong>800 Bs</strong></p><a href="../../talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm ctc-cta" id="ctc-cta-2">Ver perfil</a></div>
+          </article>
+          <article class="catalog-talent-card card" id="catalog-card-3">
+            <div class="ctc-img-wrap"><img src="https://picsum.photos/seed/mariachi2/400/260" alt="Mariachi Los Charcas" class="ctc-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="cat-fav-3" onclick="toggleFavorite(this,'cat-3')" aria-label="Favorito">🤍</button></div>
+            <div class="ctc-body"><div class="ctc-top"><h3 class="ctc-name">Mariachi Los Charcas</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-text">5.0 (41)</span></div></div><p class="ctc-category">🎻 Mariachi</p><p class="ctc-location">📍 Yotala</p><p class="ctc-price">Desde <strong>1.200 Bs</strong></p><a href="../../talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm ctc-cta" id="ctc-cta-3">Ver perfil</a></div>
+          </article>
+          <article class="catalog-talent-card card" id="catalog-card-4">
+            <div class="ctc-img-wrap"><img src="https://picsum.photos/seed/banda-bronce2/400/260" alt="Banda El Gran Poder" class="ctc-img" loading="lazy"><span class="talent-badge badge" style="background:#FFF0F0;color:var(--coral);">🔴 No disponible</span><button class="fav-btn" id="cat-fav-4" onclick="toggleFavorite(this,'cat-4')" aria-label="Favorito">🤍</button></div>
+            <div class="ctc-body"><div class="ctc-top"><h3 class="ctc-name">Banda El Gran Poder</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star half">★</span><span class="rating-text">4.6 (30)</span></div></div><p class="ctc-category">🎺 Banda de Bronce</p><p class="ctc-location">📍 Tarabuco</p><p class="ctc-price">Desde <strong>2.000 Bs</strong></p><a href="../../talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm ctc-cta" id="ctc-cta-4">Ver perfil</a></div>
+          </article>
+          <article class="catalog-talent-card card" id="catalog-card-5">
+            <div class="ctc-img-wrap"><img src="https://picsum.photos/seed/animadora2/400/260" alt="Animadora Liz" class="ctc-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="cat-fav-5" onclick="toggleFavorite(this,'cat-5')" aria-label="Favorito">🤍</button></div>
+            <div class="ctc-body"><div class="ctc-top"><h3 class="ctc-name">Animadora Liz</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-text">4.8 (55)</span></div></div><p class="ctc-category">🎤 Animadora</p><p class="ctc-location">📍 Sucre Norte</p><p class="ctc-price">Desde <strong>350 Bs</strong></p><a href="../../talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm ctc-cta" id="ctc-cta-5">Ver perfil</a></div>
+          </article>
+          <article class="catalog-talent-card card" id="catalog-card-6">
+            <div class="ctc-img-wrap"><img src="https://picsum.photos/seed/cumbia-sol/400/260" alt="Grupo Cumbia Sol" class="ctc-img" loading="lazy"><span class="talent-badge badge badge-available">🟢 Disponible</span><button class="fav-btn" id="cat-fav-6" onclick="toggleFavorite(this,'cat-6')" aria-label="Favorito">🤍</button></div>
+            <div class="ctc-body"><div class="ctc-top"><h3 class="ctc-name">Grupo Cumbia Sol</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star half">★</span><span class="rating-text">4.5 (12)</span></div></div><p class="ctc-category">🎙️ Cumbia</p><p class="ctc-location">📍 Sucre Central</p><p class="ctc-price">Desde <strong>700 Bs</strong></p><a href="../../talento/perfil/perfil-talento.html" class="btn btn-ghost btn-sm ctc-cta" id="ctc-cta-6">Ver perfil</a></div>
+          </article>
+        </div>
+
+        <nav class="pagination" id="catalog-pagination" aria-label="Paginación">
+          <button class="page-btn" id="page-prev">‹</button>
+          <button class="page-btn active" id="page-1" aria-current="page">1</button>
+          <button class="page-btn" id="page-2">2</button>
+          <button class="page-btn" id="page-3">3</button>
+          <span style="color:var(--gray-500);padding:0 4px;">…</span>
+          <button class="page-btn" id="page-8">8</button>
+          <button class="page-btn" id="page-next">›</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <button class="mobile-filter-btn" id="mobile-filter-btn" onclick="toggleMobileFilters()">🎛️ Filtros</button>
+  <div id="footer-placeholder"></div>
+  <script src="../../../global/components.js"></script>
+  <script src="catalogo.js"></script>
+</body>
+</html>

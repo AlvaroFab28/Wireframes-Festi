@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FestiPro · Iniciar Sesión</title>
+  <meta name="description" content="Accede o regístrate en FestiPro como artista o anfitrión.">
+  <link rel="stylesheet" href="../../global/styles.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="page-wrapper auth-page" data-base="../../" data-active-page="">
+
+  <div id="header-placeholder"></div>
+
+  <main class="main-content auth-main page">
+    <div class="auth-split">
+
+      <!-- Panel izquierdo: branding -->
+      <div class="auth-panel-left" aria-hidden="true">
+        <div class="auth-left-bg"><div class="auth-blob auth-blob-1"></div><div class="auth-blob auth-blob-2"></div></div>
+        <div class="auth-left-content">
+          <a href="../../index.html" class="header-logo" style="justify-content:center;margin-bottom:36px;">
+            <div class="logo-icon" style="width:52px;height:52px;font-size:26px;">🎵</div>
+            <span class="logo-text" style="font-size:2rem;color:white;-webkit-text-fill-color:white;background:none;">FestiPro</span>
+          </a>
+          <h2 class="auth-left-title">Talento local,<br>eventos increíbles</h2>
+          <p class="auth-left-sub">Más de 240 artistas listos para hacer de tu evento algo inolvidable en Bolivia.</p>
+          <div class="auth-left-testimonial">
+            <img src="https://picsum.photos/seed/user-t/48/48" alt="María G." class="auth-testimonial-img">
+            <div>
+              <p class="auth-testimonial-text">"Encontré el mariachi perfecto para la boda de mi hermana en menos de 10 minutos."</p>
+              <span class="auth-testimonial-name">— María G., Sucre</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel derecho: formulario -->
+      <div class="auth-panel-right">
+        <div class="auth-card">
+
+          <!-- Tabs -->
+          <div class="auth-tabs" id="auth-tabs" role="tablist">
+            <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" onclick="switchTab('login')">Iniciar Sesión</button>
+            <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register" onclick="switchTab('register')">Registrarse</button>
+          </div>
+
+          <!-- LOGIN -->
+          <div class="auth-panel" id="panel-login" role="tabpanel">
+            <h1 class="auth-title">Bienvenido de vuelta</h1>
+            <p class="auth-subtitle">Ingresa a tu cuenta para continuar</p>
+            <button class="google-btn" id="btn-google-login" type="button">
+              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" height="20"> Continuar con Google
+            </button>
+            <div class="auth-divider"><span>o con tu correo</span></div>
+            <form id="login-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="login-email">Correo electrónico</label>
+                <input type="email" class="form-control" id="login-email" placeholder="tuemail@ejemplo.com" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <label class="form-label" for="login-pass" style="margin-bottom:0;">Contraseña</label>
+                  <a href="#" class="auth-forgot" id="link-forgot-pass">¿Olvidaste tu contraseña?</a>
+                </div>
+                <div class="password-wrap">
+                  <input type="password" class="form-control" id="login-pass" placeholder="••••••••" autocomplete="current-password" required>
+                  <button type="button" class="pass-toggle" id="pass-toggle-login" aria-label="Mostrar contraseña">👁️</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-login-submit" style="width:100%;margin-top:8px;">Iniciar Sesión</button>
+            </form>
+            <p class="auth-switch-text">¿No tienes cuenta? <button onclick="switchTab('register')" class="auth-switch-link" id="link-go-register">Regístrate gratis</button></p>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="auth-panel hidden" id="panel-register" role="tabpanel">
+            <h1 class="auth-title">Crea tu cuenta</h1>
+            <p class="auth-subtitle">Únete a la comunidad FestiPro</p>
+            <button class="google-btn" id="btn-google-register" type="button">
+              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" height="20"> Continuar con Google
+            </button>
+            <div class="auth-divider"><span>o con tu correo</span></div>
+
+            <!-- ROLE SELECTOR -->
+            <div class="role-selector" id="role-selector" role="group" aria-labelledby="role-label">
+              <p class="form-label" id="role-label" style="margin-bottom:12px;font-size:.92rem;">Soy...</p>
+              <div class="role-options">
+                <label class="role-option" id="role-host-label" for="role-host">
+                  <input type="radio" name="role" id="role-host" value="host" checked>
+                  <div class="role-option-inner"><span class="role-icon">🎪</span><div><strong>Anfitrión</strong><span>Busco talento para mis eventos</span></div><span class="role-check">✓</span></div>
+                </label>
+                <label class="role-option" id="role-talent-label" for="role-talent">
+                  <input type="radio" name="role" id="role-talent" value="talent">
+                  <div class="role-option-inner"><span class="role-icon">🎵</span><div><strong>Talento</strong><span>Ofrezco mis servicios artísticos</span></div><span class="role-check">✓</span></div>
+                </label>
+              </div>
+            </div>
+
+            <form id="register-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="reg-name">Nombre completo</label>
+                <input type="text" class="form-control" id="reg-name" placeholder="Juan Mamani" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-email">Correo electrónico</label>
+                <input type="email" class="form-control" id="reg-email" placeholder="tuemail@ejemplo.com" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-pass">Contraseña</label>
+                <div class="password-wrap">
+                  <input type="password" class="form-control" id="reg-pass" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required minlength="8">
+                  <button type="button" class="pass-toggle" id="pass-toggle-reg" aria-label="Mostrar contraseña">👁️</button>
+                </div>
+                <div class="password-strength" id="pass-strength" aria-live="polite"></div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-register-submit" style="width:100%;margin-top:8px;">Crear cuenta gratis</button>
+            </form>
+            <p class="auth-terms">Al registrarte aceptas nuestros <a href="#">Términos de Uso</a> y la <a href="#">Política de Privacidad</a>.</p>
+            <p class="auth-switch-text">¿Ya tienes cuenta? <button onclick="switchTab('login')" class="auth-switch-link" id="link-go-login">Inicia sesión</button></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../global/components.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

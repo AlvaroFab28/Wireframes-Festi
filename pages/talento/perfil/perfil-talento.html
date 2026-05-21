@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariachi Los Charcas · FestiPro</title>
+  <meta name="description" content="Perfil de Mariachi Los Charcas en FestiPro. Contrata directamente por WhatsApp.">
+  <link rel="stylesheet" href="../../../global/styles.css">
+  <link rel="stylesheet" href="perfil.css">
+</head>
+<body class="page-wrapper" data-base="../../../" data-active-page="">
+
+  <div id="header-placeholder"></div>
+
+  <main class="main-content page">
+
+    <!-- HERO BANNER -->
+    <div class="profile-hero" id="profile-hero">
+      <div class="profile-banner-wrap">
+        <img src="https://picsum.photos/seed/mariachi-banner/1400/400" alt="Banner Mariachi Los Charcas" class="profile-banner-img">
+        <div class="profile-banner-overlay"></div>
+      </div>
+      <div class="container profile-hero-content">
+        <div class="profile-avatar-wrap">
+          <img src="https://picsum.photos/seed/mariachi-avatar/200/200" alt="Mariachi Los Charcas" class="profile-avatar">
+          <span class="profile-available-dot">🟢</span>
+        </div>
+        <div class="profile-hero-info">
+          <div class="profile-hero-badges">
+            <span class="badge badge-available">🟢 Disponible</span>
+            <span class="badge badge-purple">🎻 Mariachi</span>
+            <span class="badge badge-purple">📍 Yotala, Sucre</span>
+          </div>
+          <h1 class="profile-name">Mariachi Los Charcas</h1>
+          <div class="profile-rating-wrap">
+            <div class="stars stars-lg"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+            <span class="rating-text" style="font-size:1rem;">5.0</span>
+            <span style="font-size:.9rem;color:rgba(255,255,255,.7);">· 41 reseñas</span>
+          </div>
+        </div>
+        <div class="profile-hero-cta">
+          <p class="profile-price-badge">Desde <strong>1.200 Bs</strong></p>
+          <a href="https://wa.me/59170000010?text=Hola%20Mariachi%20Los%20Charcas%2C%20los%20vi%20en%20FestiPro."
+             class="btn btn-primary btn-xl profile-wa-btn" id="profile-wa-main" target="_blank" rel="noopener">
+            💬 Contactar por WhatsApp
+          </a>
+          <button class="btn profile-fav-btn" onclick="toggleFavorite(this,'profile')" id="profile-fav-main">🤍 Guardar en favoritos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV STICKY -->
+    <nav class="profile-sticky-nav">
+      <div class="container">
+        <a href="#about"    class="pnav-link active" id="pnav-about">Sobre nosotros</a>
+        <a href="#gallery"  class="pnav-link" id="pnav-gallery">Galería</a>
+        <a href="#services" class="pnav-link" id="pnav-services">Servicios</a>
+        <a href="#reviews"  class="pnav-link" id="pnav-reviews">Reseñas</a>
+      </div>
+    </nav>
+
+    <!-- BODY -->
+    <div class="container profile-body-layout">
+      <div class="profile-main-col">
+
+        <section class="profile-section" id="about">
+          <h2 class="profile-section-title">Sobre nosotros</h2>
+          <p class="profile-bio">Mariachi Los Charcas nació en Yotala hace más de 15 años, con la misión de llevar la calidez del mariachi auténtico a cada rincón de Chuquisaca. Con más de 300 presentaciones realizadas, somos el mariachi de referencia para bodas, serenatas, quinceañeros y eventos corporativos.</p>
+          <p class="profile-bio" style="margin-top:12px;">Repertorio completo: rancheras, boleros, cumbias norteñas y éxitos modernos. Vestuario de charro y equipo de sonido propio.</p>
+          <div class="profile-tags">
+            <span class="badge badge-purple">🎵 Rancheras</span>
+            <span class="badge badge-purple">💃 Boleros</span>
+            <span class="badge badge-purple">🎊 Bodas</span>
+            <span class="badge badge-purple">🌹 Serenatas</span>
+            <span class="badge badge-purple">🎂 Quinceañeros</span>
+          </div>
+        </section>
+
+        <section class="profile-section" id="gallery">
+          <h2 class="profile-section-title">Galería</h2>
+          <div class="profile-gallery-grid">
+            <div class="gallery-main"><img src="https://picsum.photos/seed/mg1/700/480" alt="Boda" class="gallery-img" onclick="openLightbox(this.src)"></div>
+            <div class="gallery-secondary">
+              <img src="https://picsum.photos/seed/mg2/340/165" alt="Serenata"   class="gallery-img" onclick="openLightbox(this.src)">
+              <img src="https://picsum.photos/seed/mg3/340/165" alt="Evento"     class="gallery-img" onclick="openLightbox(this.src)">
+              <img src="https://picsum.photos/seed/mg4/340/165" alt="Actuación"  class="gallery-img" onclick="openLightbox(this.src)">
+              <div class="gallery-more-overlay" onclick="showToast('Cargando galería completa...','info')">
+                <img src="https://picsum.photos/seed/mg5/340/165" alt="Más fotos" class="gallery-img">
+                <div class="gallery-more-label">+4 fotos</div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-video-wrap">
+            <h3 style="font-size:1rem;font-weight:700;color:var(--gray-800);margin-bottom:12px;">📽️ Video de presentación</h3>
+            <div class="video-placeholder" onclick="showToast('Abriendo video en YouTube...','info')">
+              <img src="https://picsum.photos/seed/video-thumb/800/400" alt="Video" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-lg);">
+              <div class="video-play-btn">▶</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="profile-section" id="services">
+          <h2 class="profile-section-title">Servicios y Precios</h2>
+          <div class="services-grid">
+            <div class="service-card"><div class="service-icon">🌹</div><div class="service-info"><h3>Serenata Clásica</h3><p>2 horas · 6 músicos · Romántico</p></div><div class="service-price">Desde<br><strong>800 Bs</strong></div></div>
+            <div class="service-card"><div class="service-icon">💍</div><div class="service-info"><h3>Paquete Boda Completo</h3><p>4 horas · 8 músicos · Entrada de novios</p></div><div class="service-price">Desde<br><strong>1.800 Bs</strong></div></div>
+            <div class="service-card"><div class="service-icon">🎂</div><div class="service-info"><h3>Quinceañero</h3><p>3 horas · 6 músicos · Vals de honor</p></div><div class="service-price">Desde<br><strong>1.200 Bs</strong></div></div>
+          </div>
+        </section>
+
+        <section class="profile-section" id="reviews">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <h2 class="profile-section-title" style="margin-bottom:0;">Reseñas</h2>
+            <div style="display:flex;align-items:center;gap:8px;"><div class="stars stars-lg"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><strong style="font-size:1.5rem;color:var(--gray-900);">5.0</strong></div>
+          </div>
+          <div class="reviews-list">
+            <div class="review-card"><div class="review-header"><img src="https://picsum.photos/seed/rev1/44/44" alt="Ana R." class="review-avatar"><div><strong class="review-name">Ana Rodríguez</strong><div class="stars" style="margin-top:2px;"><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span></div></div><span class="review-date">Hace 2 semanas</span></div><p class="review-text">¡Increíbles! Los contraté para la boda de mi hija y superaron todas las expectativas. Muy profesionales y puntuales.</p></div>
+            <div class="review-card"><div class="review-header"><img src="https://picsum.photos/seed/rev2/44/44" alt="Carlos M." class="review-avatar"><div><strong class="review-name">Carlos Mamani</strong><div class="stars" style="margin-top:2px;"><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span></div></div><span class="review-date">Hace 1 mes</span></div><p class="review-text">Contraté la serenata sorpresa para el aniversario de mis padres. ¡Les encantó! Coordinación rápida y servicio impecable.</p></div>
+            <div class="review-card"><div class="review-header"><img src="https://picsum.photos/seed/rev3/44/44" alt="Gisela V." class="review-avatar"><div><strong class="review-name">Gisela Vargas</strong><div class="stars" style="margin-top:2px;"><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span><span class="star" style="font-size:12px;">★</span></div></div><span class="review-date">Hace 6 semanas</span></div><p class="review-text">Excelente grupo, muy versátil. Tocaron desde rancheras hasta folklore. El coordinador me mantuvo informada en todo momento.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ASIDE -->
+      <aside class="profile-aside-col">
+        <div class="profile-contact-card card">
+          <div class="pcc-header">
+            <img src="https://picsum.photos/seed/mariachi-avatar/80/80" alt="Mariachi Los Charcas" class="pcc-avatar">
+            <div><h3 class="pcc-name">Mariachi Los Charcas</h3><p class="pcc-avail">🟢 Disponible</p></div>
+          </div>
+          <div class="pcc-price-row"><span class="pcc-price-label">Precio base</span><span class="pcc-price-val">Desde 1.200 Bs</span></div>
+          <a href="https://wa.me/59170000010" class="btn btn-primary" target="_blank" rel="noopener" id="pcc-wa" style="width:100%;justify-content:center;font-size:1rem;padding:16px;margin-bottom:10px;">💬 Contactar por WhatsApp</a>
+          <button class="btn btn-ghost" onclick="toggleFavorite(this,'aside')" id="pcc-fav" style="width:100%;justify-content:center;">🤍 Guardar artista</button>
+          <div class="pcc-quick-info">
+            <div class="pcc-quick-item"><span>📍</span><span>Yotala, Sucre</span></div>
+            <div class="pcc-quick-item"><span>⏱️</span><span>Responde en &lt; 2 horas</span></div>
+            <div class="pcc-quick-item"><span>🎵</span><span>+300 eventos realizados</span></div>
+            <div class="pcc-quick-item"><span>📋</span><span>Contrato formal disponible</span></div>
+          </div>
+        </div>
+        <div class="similar-artists">
+          <h3 style="font-size:.95rem;font-weight:800;color:var(--gray-800);margin-bottom:14px;">Artistas similares</h3>
+          <a href="perfil-talento.html" class="similar-card" id="sim-1"><img src="https://picsum.photos/seed/sim1/56/56" alt="Mariachi Azteca" class="similar-img"><div><strong style="font-size:.88rem;">Mariachi Azteca</strong><p style="font-size:.78rem;color:var(--gray-500);">🎻 Mariachi · 1.000 Bs</p></div></a>
+          <a href="perfil-talento.html" class="similar-card" id="sim-2"><img src="https://picsum.photos/seed/sim2/56/56" alt="Trío Romanza" class="similar-img"><div><strong style="font-size:.88rem;">Trío Romanza</strong><p style="font-size:.78rem;color:var(--gray-500);">🎻 Trío · 600 Bs</p></div></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="lightbox hidden" id="lightbox" onclick="closeLightbox()">
+      <button class="lightbox-close" onclick="closeLightbox()" id="lightbox-close-btn">×</button>
+      <img id="lightbox-img" src="" alt="Foto ampliada" class="lightbox-img">
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../../../global/components.js"></script>
+  <script src="perfil.js"></script>
+</body>
+</html>
